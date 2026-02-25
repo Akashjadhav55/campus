@@ -1,0 +1,57 @@
+### Test Job Posting API
+### Replace {{token}} with actual JWT token from login
+
+### 1. Login as Recruiter (Get Token First)
+POST http://localhost:8081/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "recruiter@test.com",
+  "password": "password123"
+}
+
+### 2. Create Job Posting
+POST http://localhost:8081/api/recruiter/job
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Senior Software Engineer",
+  "description": "We are looking for an experienced software engineer to join our team. You will work on cutting-edge technologies and build scalable applications.",
+  "companyName": "Tech Solutions Inc",
+  "location": "Bangalore, India",
+  "salary": "12.5",
+  "cgpaRequired": "7.5",
+  "applicationDeadline": "2025-02-28",
+  "jobType": "FULL_TIME",
+  "experienceLevel": "ENTRY_LEVEL",
+  "skills": "Java, Spring Boot, React, MySQL",
+  "openings": 5
+}
+
+### 3. Get All Jobs by Recruiter
+GET http://localhost:8081/api/recruiter/jobs
+Authorization: Bearer {{token}}
+
+### 4. Get Recruiter Stats
+GET http://localhost:8081/api/recruiter/stats
+Authorization: Bearer {{token}}
+
+### 5. Create Another Job - Internship
+POST http://localhost:8081/api/recruiter/job
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Frontend Developer Intern",
+  "description": "Exciting internship opportunity for frontend developers. Learn and work with modern web technologies.",
+  "companyName": "StartupHub",
+  "location": "Remote",
+  "salary": "3.0",
+  "cgpaRequired": "6.0",
+  "applicationDeadline": "2025-03-15",
+  "jobType": "INTERNSHIP",
+  "experienceLevel": "FRESHER",
+  "skills": "HTML, CSS, JavaScript, React",
+  "openings": 3
+}
